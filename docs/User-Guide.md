@@ -91,9 +91,9 @@ The application reads its configuration from JSON files located in the `Settings
 
 To tell the application where your Virtual Machines are located, you must edit the `Settings/VmPools.json` file.
 
-1.  Navigate to the folder containing `VmMachineHwVersionUpdater.Avalonia.exe`.
-2.  Open the `Settings` folder.
-3.  Open `VmPools.json` with a text editor (Notepad, VS Code, etc.).
+1. Navigate to the folder containing `VmMachineHwVersionUpdater.Avalonia.exe`.
+2. Open the `Settings` folder.
+3. Open `VmPools.json` with a text editor (Notepad, VS Code, etc.).
 
 **Structure:**
 
@@ -111,9 +111,9 @@ To tell the application where your Virtual Machines are located, you must edit t
 }
 ```
 
--   **VmPool**: A list of directory paths where the application should search for virtual machines. It scans these directories recursively.
--   **ArchivePath**: A list of directory paths designated for archived VMs.
--   **{UserProfile}**: You can use this placeholder to refer to your user profile directory (e.g., `C:\Users\YourName`).
+- **VmPool**: A list of directory paths where the application should search for virtual machines. It scans these directories recursively.
+- **ArchivePath**: A list of directory paths designated for archived VMs.
+- **{UserProfile}**: You can use this placeholder to refer to your user profile directory (e.g., `C:\Users\YourName`).
 
 **Note**: Ensure the paths use double backslashes (`\\`) on Windows or forward slashes (`/`).
 
@@ -128,24 +128,29 @@ When you launch the application, it will scan the directories configured in `VmP
 #### Features
 
 ##### Update Hardware Version
--   **Single VM**: Select a VM from the list and set the version directly in the "Version" column.
--   **Bulk Update**: To update all listed VMs at once, use the **Update All** section in the application footer. Enter the desired version in the numeric box and click the update button.
--   **Note**: These actions modify the configuration files directly. Ensure VMs are powered off before updating.
+
+- **Single VM**: Select a VM from the list and set the version directly in the "Version" column.
+- **Bulk Update**: To update all listed VMs at once, use the **Update All** section in the application footer. Enter the desired version in the numeric box and click the update button.
+- **Note**: These actions modify the configuration files directly. Ensure VMs are powered off before updating.
 
 ##### Sync Guest Time
+
 Toggle the "Synchronize guest time with host" setting for selected VMs. This is useful for keeping VM clocks accurate without needing VMware Tools to be fully active or if you want to force specific behavior.
 
 ##### Archive VMs
+
 Move a VM to one of the configured **Archive Paths**. This helps declutter your active VM pool without deleting the files.
 
 ##### Annotations
+
 (VMware Workstation Only)
 You can view and edit the "Annotation" (description) field of a VM directly from the tool.
 
 ##### Other Actions
--   **Start Machine**: Launches the VM using the associated application.
--   **Open .vmx in VS Code**: Quickly opens the configuration file for manual inspection.
--   **Go to Path**: Opens the folder containing the VM in File Explorer.
+
+- **Start Machine**: Launches the VM using the associated application.
+- **Open .vmx in VS Code**: Quickly opens the configuration file for manual inspection.
+- **Go to Path**: Opens the folder containing the VM in File Explorer.
 
 ---
 
@@ -155,25 +160,25 @@ For developers or system administrators who want to build the application from s
 
 ### Build Process
 
-1.  **Clean and Restore**: The script first cleans the solution, restores NuGet packages, and performs a standard build.
-2.  **Publishing**: It then triggers the project-specific publish script in the Avalonia project.
-3.  **Target Runtimes**: The application is published for:
-    -   `win-x64` (Standard 64-bit Windows)
-    -   `win-arm64` (Windows on ARM)
-4.  **Framework**: It targets `.net10.0`.
-5.  **Output Location**: By default, the published files are placed in `C:\Apps\VmMachineHwVersionUpdater.Avalonia`.
-6.  **Launcher**: The script attempts to copy a generic `AppLauncher.exe` from `C:\Apps\AppLauncher` to the output directory and renames it to match the application name.
+1. **Clean and Restore**: The script first cleans the solution, restores NuGet packages, and performs a standard build.
+2. **Publishing**: It then triggers the project-specific publish script in the Avalonia project.
+3. **Target Runtimes**: The application is published for:
+    - `win-x64` (Standard 64-bit Windows)
+    - `win-arm64` (Windows on ARM)
+4. **Framework**: It targets `.net10.0`.
+5. **Output Location**: By default, the published files are placed in `C:\Apps\VmMachineHwVersionUpdater.Avalonia`.
+6. **Launcher**: The script attempts to copy a generic `AppLauncher.exe` from `C:\Apps\AppLauncher` to the output directory and renames it to match the application name.
 
 ---
 
 ## Troubleshooting
 
--   **No VMs found?**
-    -   Check `Settings/VmPools.json` and ensure the paths are correct and accessible.
-    -   Ensure the paths contain `.vmx` or `.vbox` files.
--   **Crash on startup?**
-    -   Verify that the `Settings` folder exists and contains valid JSON files.
-    -   Check if you have the required .NET Runtime installed.
+- **No VMs found?**
+  - Check `Settings/VmPools.json` and ensure the paths are correct and accessible.
+  - Ensure the paths contain `.vmx` or `.vbox` files.
+- **Crash on startup?**
+  - Verify that the `Settings` folder exists and contains valid JSON files.
+  - Check if you have the required .NET Runtime installed.
 
 ---
 
@@ -254,7 +259,9 @@ dotnet test
 The solution contains 4 main projects organized into core logic, UI, and test projects.
 
 #### VmMachineHwVersionUpdater.Core
+
 Contains all business logic, parsing, and operations.
+
 - **`BasicApplication/`**: VM discovery and loading logic.
 - **`Commands/`**: User action implementations.
 - **`PerMachine/`**: VM file parsing and operations (VMX/VBOX).
@@ -262,11 +269,14 @@ Contains all business logic, parsing, and operations.
 - **`Settings/`**: Configuration management.
 
 #### VmMachineHwVersionUpdater.Avalonia
+
 Provides the cross-platform desktop UI using the MVVM pattern.
+
 - **`Views/`**: XAML UI views.
 - **`ViewModels/`**: MVVM view models.
 
 #### Test Projects
+
 - **`VmMachineHwVersionUpdater.Core.Tests`**: Unit tests for core logic.
 - **`VmMachineHwVersionUpdater.Avalonia.Tests`**: UI tests with Avalonia.Headless.
 
@@ -275,31 +285,37 @@ Provides the cross-platform desktop UI using the MVVM pattern.
 This project follows strict code style conventions enforced at build time. Violations will cause build failures.
 
 #### 1. File-Scoped Namespaces (REQUIRED)
+
 All C# files MUST use file-scoped namespace declarations.
 
 #### 2. Primary Constructors with Dependency Injection
+
 Use primary constructors with `[NotNull]` attributes and null-check assignments.
 
 #### 3. Null Safety Required
+
 All parameters must be validated with `ArgumentNullException.ThrowIfNull()`.
 
 ### Testing Requirements
 
 #### Mandatory Test Structure
+
 Every test class MUST include three foundational tests:
-1.  **Constructor_HasNullGuards**: Validates constructor parameter protection.
-2.  **Constructor_ReturnsInterfaceName**: Verifies interface implementation.
-3.  **Methods_HaveNullGuards**: Tests public method parameter validation.
+
+1. **Constructor_HasNullGuards**: Validates constructor parameter protection.
+2. **Constructor_ReturnsInterfaceName**: Verifies interface implementation.
+3. **Methods_HaveNullGuards**: Tests public method parameter validation.
 
 #### Coverage Targets
+
 All production code must maintain **90%+ line coverage** and **80%+ branch coverage**.
 
 ### Contributing Workflow
 
-1.  **Create a Feature Branch**: Branch from `develop`.
-2.  **Make Your Changes**: Follow code style and maintain test coverage.
-3.  **Commit**: Use descriptive messages in the imperative mood.
-4.  **Push and PR**: Push to your fork and open a PR against the `develop` branch of the main repository.
+1. **Create a Feature Branch**: Branch from `develop`.
+2. **Make Your Changes**: Follow code style and maintain test coverage.
+3. **Commit**: Use descriptive messages in the imperative mood.
+4. **Push and PR**: Push to your fork and open a PR against the `develop` branch of the main repository.
 
 ### Reporting Issues and Requesting Features
 
@@ -310,9 +326,11 @@ Please use GitHub Issues to report bugs or request features. Include clear descr
 ## License and Copyright
 
 ### Copyright Notice
+
 Copyright © 2014 - 2026 evilbaschdi (Sebastian Walter)
 
 ### Licensing Information
+
 This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file in the root of the repository for the full license text.
 
 The MIT License is a permissive license that allows for free use, modification, and distribution of the software, provided that the copyright notice and permission notice are preserved.

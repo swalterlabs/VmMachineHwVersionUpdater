@@ -24,10 +24,10 @@
 
 Default by `NuGet.config` is myget.org
 
-| Feed                           | Feed Url                                                         |
-| :----------------------------- | :--------------------------------------------------------------- |
-| ![myget.org][myGetBadge]       | <https://www.myget.org/F/evilbaschdi/api/v3/index.json>          |
-| ![codeberg.org][codebergBadge] | <https://codeberg.org/api/packages/evilbaschdi/nuget/index.json> |
+| Feed                     | Feed Url                                                |
+| :----------------------- | :------------------------------------------------------ |
+| ![myget.org][myGetBadge] | <https://www.myget.org/F/swalterlabs/api/v3/index.json> |
+
 
 ## Quality & Activity
 
@@ -48,7 +48,7 @@ This project is a community-maintained open-source tool and is **not** affiliate
 All product names, logos, and brands mentioned within this repository are the property of their respective owners. They are used here solely for descriptive and informational purposes to indicate compatibility and interoperability.
 
 [myGetBadge]: https://img.shields.io/badge/MyGet.org-gray?style=for-the-badge&logo=myget
-[codebergBadge]: https://img.shields.io/badge/Codeberg-gray?style=for-the-badge&logo=codeberg
+
 
 [mainBranchBadge]: https://img.shields.io/badge/branch-main-brightgreen?style=for-the-badge&logo=git&logoColor=white&color=c9ff00
 [developBranchBadge]: https://img.shields.io/badge/branch-develop-blue?style=for-the-badge&logo=git&logoColor=white&color=0080ff

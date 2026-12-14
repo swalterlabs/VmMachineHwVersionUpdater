@@ -7,12 +7,10 @@
                        xmlns:viewModels="clr-namespace:VmMachineHwVersionUpdater.Avalonia.ViewModels"
                        xmlns:models="clr-namespace:VmMachineHwVersionUpdater.Core.Models;assembly=VmMachineHwVersionUpdater.Core"
                        xmlns:windowing="clr-namespace:FluentAvalonia.UI.Windowing;assembly=FluentAvalonia"
-                       xmlns:evilBaschdi="clr-namespace:SWalter.Core.Avalonia.Controls;assembly=SWalter.Core.Avalonia"
-                       xmlns:converters="clr-namespace:VmMachineHwVersionUpdater.Avalonia.Converters"
-                       x:Class="VmMachineHwVersionUpdater.Avalonia.Views.MainWindow"
+                       xmlns:swalter="clr-namespace:SWalter.Core.Avalonia.Controls;assembly=SWalter.Core.Avalonia"
+                       xmlns:converters="clr-namespace:VmMachineHwVersionUpdater.Avalonia.Converters" x:Class="VmMachineHwVersionUpdater.Avalonia.Views.MainWindow"
                        x:DataType="viewModels:MainWindowViewModel" mc:Ignorable="d"
-                       d:DesignWidth="1600" d:DesignHeight="700" Width="1600" Height="700"
-                       Title="VM Toolbox">
+                       d:DesignWidth="1600" d:DesignHeight="700" Width="1600" Height="700" Title="VM Toolbox">
 
     <Window.Resources>
         <converters:MachineStateConverter x:Key="MachineStateConverter" />
@@ -21,7 +19,7 @@
     <Panel Name="RootPanel">
 
         <!-- ReSharper disable once Xaml.PathError -->
-        <evilBaschdi:TitleBarControl Icon="/Assets/b.ico" Name="TitleBarControl" />
+        <swalter:TitleBarControl Icon="/Assets/b.ico" Name="TitleBarControl" />
 
         <Panel Name="MainPanel" Margin="0,30,0,0">
             <Panel Name="ContentPanel" Margin="0,0,0,0">
@@ -84,8 +82,7 @@
                                                 CellStyleClasses="TipPath" x:DataType="models:Machine" />
                             <!-- Directory Size (GB) -->
                             <DataGridTextColumn Header="Directory Size (GB)" Binding="{Binding DirectorySizeGb}" SortMemberPath="DirectorySizeGb" Width="150" FontSize="12"
-                                                IsReadOnly="True"
-                                                CellStyleClasses="TipDirectorySize" x:DataType="models:Machine" />
+                                                IsReadOnly="True" CellStyleClasses="TipDirectorySize" x:DataType="models:Machine" />
                             <!-- Guest OS -->
                             <DataGridTextColumn Header="Guest OS" Binding="{Binding GuestOs}" SortMemberPath="GuestOs" Width="200" FontSize="12" IsReadOnly="True"
                                                 CellStyleClasses="TipGuestOs" x:DataType="models:Machine" />
@@ -97,8 +94,7 @@
                                                     x:DataType="models:Machine" />
                             <!-- Accelerate 3D Graphics -->
                             <DataGridCheckBoxColumn Header="Accelerate 3D Graphics" Binding="{Binding Accelerate3DGraphics}" SortMemberPath="Accelerate3DGraphics" Width="170"
-                                                    IsReadOnly="False"
-                                                    x:DataType="models:Machine" />
+                                                    IsReadOnly="False" x:DataType="models:Machine" />
                             <!-- Memory -->
                             <DataGridTemplateColumn Header="Memory (GB)" SortMemberPath="MemSize" Width="120" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>

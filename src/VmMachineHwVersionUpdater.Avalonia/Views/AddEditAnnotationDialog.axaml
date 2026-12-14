@@ -6,18 +6,15 @@
                        xmlns:avaloniaEdit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
                        xmlns:viewModels="clr-namespace:VmMachineHwVersionUpdater.Avalonia.ViewModels"
                        xmlns:windowing="clr-namespace:FluentAvalonia.UI.Windowing;assembly=FluentAvalonia"
-                       xmlns:evilBaschdi="clr-namespace:SWalter.Core.Avalonia.Controls;assembly=SWalter.Core.Avalonia"
+                       xmlns:swalter="clr-namespace:SWalter.Core.Avalonia.Controls;assembly=SWalter.Core.Avalonia"
                        xmlns:mvvm="clr-namespace:SWalter.Core.Avalonia.Mvvm;assembly=SWalter.Core.Avalonia"
-                       x:Class="VmMachineHwVersionUpdater.Avalonia.Views.AddEditAnnotationDialog"
-                       x:DataType="viewModels:AddEditAnnotationDialogViewModel" mc:Ignorable="d"
-                       d:DesignWidth="450" d:DesignHeight="450" Width="450" Height="450" ShowAsDialog="True"
-                       Title="Add / Edit Description"
-                       WindowStartupLocation="CenterOwner">
+                       x:Class="VmMachineHwVersionUpdater.Avalonia.Views.AddEditAnnotationDialog" x:DataType="viewModels:AddEditAnnotationDialogViewModel" mc:Ignorable="d"
+                       d:DesignWidth="450" d:DesignHeight="450" Width="450" Height="450" ShowAsDialog="True" Title="Add / Edit Description" WindowStartupLocation="CenterOwner">
 
     <Panel Name="RootPanel">
 
         <!-- ReSharper disable once Xaml.PathError -->
-        <evilBaschdi:TitleBarControl Icon="/Assets/b.ico" Name="TitleBarControl" />
+        <swalter:TitleBarControl Icon="/Assets/b.ico" Name="TitleBarControl" />
 
         <Panel Name="MainPanel" Margin="0,30,0,0">
             <Panel Name="ContentPanel" Margin="7">
