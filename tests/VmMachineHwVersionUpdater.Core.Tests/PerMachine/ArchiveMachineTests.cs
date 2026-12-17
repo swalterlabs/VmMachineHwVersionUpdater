@@ -38,7 +38,7 @@ public class ArchiveMachineTests
         ArchiveMachine sut)
     {
         // Act & Assert
-        var act = () => sut.RunFor(null!);
+        var act = new Action(() => sut.RunFor(null!));
         act.Should().Throw<ArgumentNullException>()
            .WithParameterName("machine");
     }
@@ -62,15 +62,15 @@ public class ArchiveMachineTests
         File.WriteAllText(machineFilePath, string.Empty);
 
         var machine = new Machine(
-            toggleToolsSyncTime,
-            toggleToolsUpgradePolicy,
-            toggleMksEnable3D,
-            updateMachineVersion,
-            updateMachineMemSize)
-        {
-            Directory = poolPath,
-            Path = machineFilePath
-        };
+                          toggleToolsSyncTime,
+                          toggleToolsUpgradePolicy,
+                          toggleMksEnable3D,
+                          updateMachineVersion,
+                          updateMachineMemSize)
+                      {
+                          Directory = poolPath,
+                          Path = machineFilePath
+                      };
         pathSettings.ArchivePath.Returns([archivePath]);
 
         try

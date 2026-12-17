@@ -26,7 +26,7 @@ public class UpdateMachineVersionTests
         UpdateMachineVersion sut,
         int dummyNewVersion)
     {
-        var act = () => sut.RunFor(null!, dummyNewVersion);
+        var act = new Action(() => sut.RunFor(null!, dummyNewVersion));
 
         act.Should().Throw<ArgumentNullException>()
            .WithParameterName("machines");

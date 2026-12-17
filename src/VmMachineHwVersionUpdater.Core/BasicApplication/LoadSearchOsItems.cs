@@ -25,7 +25,7 @@ public class LoadSearchOsItems(
             var searchOsItems = _load.Value.SearchOsItems;
             if (!(searchOsItems is null || searchOsItems.IsEmpty))
             {
-                foreach (var name in searchOsItems.OrderBy(item => item.Key))
+                foreach (var name in searchOsItems.OrderBy(item => item.Key, StringComparer.OrdinalIgnoreCase))
                 {
                     _searchOsItemCollection.Add(name.Key);
                 }
@@ -33,7 +33,7 @@ public class LoadSearchOsItems(
 
             _searchOsItemCollection.Add(_separator.Value);
 
-            foreach (var name in _guestOsesInUse.Value.OrderBy(item => item.Key))
+            foreach (var name in _guestOsesInUse.Value.OrderBy(item => item.Key, StringComparer.OrdinalIgnoreCase))
             {
                 _searchOsItemCollection.Add(name.Key);
             }

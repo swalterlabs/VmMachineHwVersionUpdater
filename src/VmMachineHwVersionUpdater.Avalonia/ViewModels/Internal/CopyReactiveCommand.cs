@@ -1,7 +1,6 @@
 using Avalonia.Threading;
-using SWalter.Core.Internal.Copy;
 using FluentAvalonia.UI.Controls;
-using VmMachineHwVersionUpdater.Avalonia.ViewModels;
+using SWalter.Core.Internal.Copy;
 
 //using FluentAvalonia.UI.Controls;
 
@@ -45,7 +44,7 @@ public class CopyReactiveCommand(
             return;
         }
 
-        var title = "Copy machine...";
+        const string title = "Copy machine...";
         var text = $"Are you sure you want to copy machine '{_currentMachine.Value.DisplayName}'?";
 
         var confirmationDialog = new FAContentDialog

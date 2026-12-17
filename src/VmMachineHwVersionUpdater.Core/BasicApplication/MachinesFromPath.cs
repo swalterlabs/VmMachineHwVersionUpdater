@@ -41,7 +41,7 @@ public class MachinesFromPath(
                     IEnumerable<string> fileList;
                     try
                     {
-                        fileList = _fileListFromPath.ValueFor(machinePoolPath, fileListFromPathFilter).ToArray();
+                        fileList = [.. _fileListFromPath.ValueFor(machinePoolPath, fileListFromPathFilter)];
                     }
                     catch (Exception exception) when (IsRecoverableLoadException(exception))
                     {
@@ -78,15 +78,13 @@ public class MachinesFromPath(
         }
     }
 
-    private static bool IsRecoverableLoadException(Exception exception)
-    {
-        return exception is IOException
-               or UnauthorizedAccessException
-               or System.Security.SecurityException
-               or ArgumentException
-               or NotSupportedException
-               or FormatException
-               or OverflowException
-               or System.Xml.XmlException;
-    }
+    private static bool IsRecoverableLoadException(Exception exception) =>
+        exception is IOException
+            or UnauthorizedAccessException
+            or System.Security.SecurityException
+            or ArgumentException
+            or NotSupportedException
+            or FormatException
+            or OverflowException
+            or System.Xml.XmlException;
 }

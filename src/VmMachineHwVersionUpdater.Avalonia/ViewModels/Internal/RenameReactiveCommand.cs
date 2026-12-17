@@ -1,5 +1,4 @@
 using FluentAvalonia.UI.Controls;
-using VmMachineHwVersionUpdater.Avalonia.ViewModels;
 
 //using FluentAvalonia.UI.Controls;
 
@@ -43,7 +42,7 @@ public class RenameReactiveCommand(
             return;
         }
 
-        var title = "Rename machine...";
+        const string title = "Rename machine...";
         var text = $"Are you sure you want to rename machine '{_currentMachine.Value.DisplayName}'?";
 
         var confirmationDialog = new FAContentDialog

@@ -11,6 +11,6 @@ public class ReplaceUserProfilePlaceholder : IReplaceUserProfilePlaceholder
         // Get the home directory dynamically
         var userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 
-        return paths.Select(path => path.Replace("{UserProfile}", userProfile)).ToList();
+        return [.. paths.Select(path => path.Replace("{UserProfile}", userProfile))];
     }
 }

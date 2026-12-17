@@ -1,5 +1,4 @@
 using FluentAvalonia.UI.Controls;
-using VmMachineHwVersionUpdater.Avalonia.ViewModels;
 
 //using FluentAvalonia.UI.Controls;
 

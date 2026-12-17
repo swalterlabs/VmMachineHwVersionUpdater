@@ -33,7 +33,7 @@ public class ReadLogInformation : IReadLogInformation
 
             var logLastDiffTimeSpan = DateTime.Now - lastLogDateTimeLocal;
 
-            lastLogDateLocal = lastLogDateTimeLocal.ToString("yyyy-MM-dd HH:mm:ss");
+            lastLogDateLocal = lastLogDateTimeLocal.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
             logLastDateDiff = $"{logLastDiffTimeSpan.Days} days, {logLastDiffTimeSpan.Hours} hours and {logLastDiffTimeSpan.Minutes} minutes ago";
         }
         catch (Exception e)

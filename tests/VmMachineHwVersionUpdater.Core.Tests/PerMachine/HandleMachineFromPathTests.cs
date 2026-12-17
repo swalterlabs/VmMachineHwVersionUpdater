@@ -25,7 +25,7 @@ public class HandleMachineFromPathTests
         HandleMachineFromPath sut)
     {
         // Act & Assert
-        var act = () => sut.ValueFor(null!);
+        var act = new Func<Machine>(() => sut.ValueFor(null!));
         act.Should().Throw<ArgumentNullException>()
            .WithParameterName("machinePath");
     }

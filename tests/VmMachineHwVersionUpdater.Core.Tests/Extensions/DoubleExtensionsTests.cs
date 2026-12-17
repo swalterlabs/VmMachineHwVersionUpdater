@@ -137,7 +137,7 @@ public class DoubleExtensionsTests
     public void ToFileSize_WithNullCulture_ThrowsArgumentNullException(double input, int precision)
     {
         // Act & Assert
-        var act = () => input.ToFileSize(precision, null!);
+        var act = new Action(() => input.ToFileSize(precision, null!));
         act.Should().Throw<ArgumentNullException>()
            .WithParameterName("culture");
     }

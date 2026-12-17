@@ -34,7 +34,7 @@ public class DeleteMachineTests
         DeleteMachine sut)
     {
         // Act & Assert
-        var act = () => sut.RunFor(null!);
+        var act = new Action(() => sut.RunFor(null!));
         act.Should().Throw<ArgumentNullException>()
            .WithParameterName("path");
     }

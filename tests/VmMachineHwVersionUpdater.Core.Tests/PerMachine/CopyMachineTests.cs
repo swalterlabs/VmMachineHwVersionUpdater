@@ -28,7 +28,7 @@ public class CopyMachineTests
         CopyMachine sut)
     {
         // Act & Assert
-        var act = () => sut.RunForAsync(null!, "newDir", TestContext.Current.CancellationToken);
+        var act = new Func<Task>(() => sut.RunForAsync(null!, "newDir", TestContext.Current.CancellationToken));
         await act.Should().ThrowAsync<ArgumentNullException>()
                  .WithParameterName("machine");
     }
@@ -39,7 +39,7 @@ public class CopyMachineTests
         Machine machine)
     {
         // Act & Assert
-        var act = () => sut.RunForAsync(machine, null!, TestContext.Current.CancellationToken);
+        var act = new Func<Task>(() => sut.RunForAsync(machine, null!, TestContext.Current.CancellationToken));
         await act.Should().ThrowAsync<ArgumentNullException>()
                  .WithParameterName("newDirectoryName");
     }
@@ -109,7 +109,7 @@ public class CopyMachineTests
     [Theory, NSubstituteOmitAutoPropertiesTrueAutoData]
     public async Task RunForAsync_WithDirectoryTraversalName_ThrowsArgumentException(CopyMachine sut, Machine machine)
     {
-        var act = () => sut.RunForAsync(machine, "..\\Outside");
+        var act = new Func<Task>(() => sut.RunForAsync(machine, "..\\Outside", TestContext.Current.CancellationToken));
 
         await act.Should().ThrowAsync<ArgumentException>()
                  .WithParameterName("newDirectoryName");

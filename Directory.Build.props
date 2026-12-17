@@ -101,7 +101,7 @@
 
 	<ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Avalonia.Tests'))">
 		<PackageReference Include="SWalter.Testing.Avalonia" />
-		<PackageReference Include="Avalonia.Headless.XUnit" />
+		<PackageReference Include="Avalonia.Headless" />
 	</ItemGroup>
 
 	<!-- ReSharper disable once UnknownProperty -->

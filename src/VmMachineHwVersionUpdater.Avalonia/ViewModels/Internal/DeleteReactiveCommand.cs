@@ -1,5 +1,4 @@
 using FluentAvalonia.UI.Controls;
-using VmMachineHwVersionUpdater.Avalonia.ViewModels;
 
 //using FluentAvalonia.UI.Controls;
 
@@ -25,7 +24,7 @@ public class DeleteReactiveCommand(
 
         if (mainWindow is not null)
         {
-            var title = "Delete machine...";
+            const string title = "Delete machine...";
             var text = $"Are you sure you want to delete machine '{_currentMachine.Value.DisplayName}'?";
 
             var confirmationDialog = new FAContentDialog

@@ -53,12 +53,12 @@ All product names, logos, and brands mentioned within this repository are the pr
 [mainBranchBadge]: https://img.shields.io/badge/branch-main-brightgreen?style=for-the-badge&logo=git&logoColor=white&color=c9ff00
 [developBranchBadge]: https://img.shields.io/badge/branch-develop-blue?style=for-the-badge&logo=git&logoColor=white&color=0080ff
 
-[codeFactorMainBadge]: https://www.codefactor.io/repository/github/evilbaschdi/VmMachineHwVersionUpdater/badge/main?style=for-the-badge
-[codeFactorMainOverview]: https://www.codefactor.io/repository/github/evilbaschdi/VmMachineHwVersionUpdater/overview/main
-[commitActivityMainBadge]: https://img.shields.io/github/commit-activity/m/evilbaschdi/VmMachineHwVersionUpdater/main?style=for-the-badge
-[lastCommitMainBadge]: https://img.shields.io/github/last-commit/evilbaschdi/VmMachineHwVersionUpdater/main?style=for-the-badge
+[codeFactorMainBadge]: https://www.codefactor.io/repository/github/swalterlabs/VmMachineHwVersionUpdater/badge/main?style=for-the-badge
+[codeFactorMainOverview]: https://www.codefactor.io/repository/github/swalterlabs/VmMachineHwVersionUpdater/overview/main
+[commitActivityMainBadge]: https://img.shields.io/github/commit-activity/m/swalterlabs/VmMachineHwVersionUpdater/main?style=for-the-badge
+[lastCommitMainBadge]: https://img.shields.io/github/last-commit/swalterlabs/VmMachineHwVersionUpdater/main?style=for-the-badge
 
-[codeFactorDevelopBadge]: https://www.codefactor.io/repository/github/evilbaschdi/VmMachineHwVersionUpdater/badge/develop?style=for-the-badge
-[codeFactorDevelopOverview]: https://www.codefactor.io/repository/github/evilbaschdi/VmMachineHwVersionUpdater/overview/develop
-[commitActivityDevelopBadge]: https://img.shields.io/github/commit-activity/m/evilbaschdi/VmMachineHwVersionUpdater/develop?style=for-the-badge
-[lastCommitDevelopBadge]: https://img.shields.io/github/last-commit/evilbaschdi/VmMachineHwVersionUpdater/develop?style=for-the-badge
+[codeFactorDevelopBadge]: https://www.codefactor.io/repository/github/swalterlabs/VmMachineHwVersionUpdater/badge/develop?style=for-the-badge
+[codeFactorDevelopOverview]: https://www.codefactor.io/repository/github/swalterlabs/VmMachineHwVersionUpdater/overview/develop
+[commitActivityDevelopBadge]: https://img.shields.io/github/commit-activity/m/swalterlabs/VmMachineHwVersionUpdater/develop?style=for-the-badge
+[lastCommitDevelopBadge]: https://img.shields.io/github/last-commit/swalterlabs/VmMachineHwVersionUpdater/develop?style=for-the-badge

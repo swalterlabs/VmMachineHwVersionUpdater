@@ -98,7 +98,7 @@ public class SetExtendedInformationTests
         Machine machine)
     {
         // Act & Assert
-        var act = () => sut.RunFor(null!, machine);
+        var act = new Action(() => sut.RunFor(null!, machine));
         act.Should().Throw<ArgumentNullException>()
            .WithParameterName("rawMachine");
     }
@@ -111,7 +111,7 @@ public class SetExtendedInformationTests
         var rawMachine = new RawMachine();
 
         // Act & Assert
-        var act = () => sut.RunFor(rawMachine, null!);
+        var act = new Action(() => sut.RunFor(rawMachine, null!));
         act.Should().Throw<ArgumentNullException>()
            .WithParameterName("machine");
     }

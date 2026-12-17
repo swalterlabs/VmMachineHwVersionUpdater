@@ -7,18 +7,18 @@
     <PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
     <PackageVersion Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
     <PackageVersion Include="AvaloniaEdit.TextMate" Version="12.0.0" />
-    <PackageVersion Include="SWalter.About.Avalonia" Version="2026.11.10.19" />
+    <PackageVersion Include="SWalter.About.Avalonia" Version="2026.12.15.20" />
     <PackageVersion Include="SWalter.Core" Version="2026.11.10.18" />
-    <PackageVersion Include="SWalter.Core.Avalonia" Version="2026.12.5.19" />
+    <PackageVersion Include="SWalter.Core.Avalonia" Version="2026.12.17.18" />
     <PackageVersion Include="SWalter.Core.DependencyInjection" Version="2026.12.8.20" />
     <PackageVersion Include="SWalter.Core.Logging" Version="2026.12.8.20" />
     <PackageVersion Include="SWalter.Core.Settings" Version="2026.12.8.20" />
   </ItemGroup>
   <ItemGroup>
-    <PackageVersion Include="Avalonia.Headless.XUnit" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Headless" Version="12.2.2" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="SWalter.Testing" Version="2026.12.8.20" />
-    <PackageVersion Include="SWalter.Testing.Avalonia" Version="2026.12.5.19" />
+    <PackageVersion Include="SWalter.Testing.Avalonia" Version="2026.12.17.18" />
     <PackageVersion Include="AwesomeAssertions.Analyzers" Version="9.0.8" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="NSubstitute.Analyzers.CSharp" Version="1.0.17" />
