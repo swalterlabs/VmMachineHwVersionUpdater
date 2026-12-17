@@ -62,11 +62,12 @@ When using central publishing scripts, the following files must be maintained:
     - `targetFramework`: .NET version (e.g., `net10.0`).
     - `selfContained`: `true` or `false`.
     - `withAppLauncher`: Whether the `AppLauncher` should be used.
+    - `appLauncherSignerThumbprint`: Trusted 40-character certificate thumbprint required when `withAppLauncher` is true.
 - **`scripts/publish.ps1`**: PowerShell script to execute build and publish.
   - The script executes from the repository root.
   - It references projects via `src\{ProjectName}\{ProjectName}.csproj`.
   - It ensures that binaries are copied to `C:\Apps\{ProjectName}\{RuntimeSuffix}` (where `RuntimeSuffix` is the runtime without the `win-` prefix, e.g., `x64`).
-  - If `withAppLauncher` is true, it copies a central `AppLauncher.exe` to the project's root folder in `C:\Apps`.
+  - If `withAppLauncher` is true, it validates the copied `AppLauncher.exe` Authenticode signature against `appLauncherSignerThumbprint` before signing it; a missing setting, invalid signature, or signer mismatch fails publishing.
 
 ### Adjusting Solution Files (.sln or .slnx)
 

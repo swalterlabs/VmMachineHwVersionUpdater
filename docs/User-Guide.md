@@ -167,7 +167,7 @@ For developers or system administrators who want to build the application from s
     - `win-arm64` (Windows on ARM)
 4. **Framework**: It targets `.net10.0`.
 5. **Output Location**: By default, the published files are placed in `C:\Apps\VmMachineHwVersionUpdater.Avalonia`.
-6. **Launcher**: The script attempts to copy a generic `AppLauncher.exe` from `C:\Apps\AppLauncher` to the output directory and renames it to match the application name.
+6. **Launcher**: When enabled, the script requires the trusted signing certificate thumbprint in `scripts/publish.json` (`appLauncherSignerThumbprint`). It verifies the copied launcher's Authenticode signature and signer before signing; publishing fails if the setting is missing, the signature is invalid, or the signer does not match. Update the thumbprint only when intentionally changing the trusted signing certificate.
 
 ---
 

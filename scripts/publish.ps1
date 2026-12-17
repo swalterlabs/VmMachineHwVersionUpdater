@@ -21,6 +21,12 @@ if (!(Test-Path $configPath)) {
 $config = Get-Content $configPath | ConvertFrom-Json
 $appsDirectory = "C:\Apps"
 
+foreach ($publishItem in $config.profiles) {
+    if ($publishItem.withAppLauncher -and $publishItem.appLauncherSignerThumbprint -notmatch '\A[0-9A-Fa-f]{40}\z') {
+        throw "Profile '$($publishItem.project)' must define a trusted 40-character appLauncherSignerThumbprint before publishing."
+    }
+}
+
 # Move to repo root for dotnet commands
 Push-Location $repoRoot
 
@@ -65,29 +71,46 @@ foreach ($publishItem in $config.profiles) {
     }
 
     if ($publishItem.withAppLauncher) {
-        # Copy AppLauncher and rename it to the app name
         $appLauncherSource = "$appsDirectory\AppLauncher\win-x64\AppLauncher.exe"
         $appLauncherTarget = "$appsDirectory\$project\$project.exe"
 
-        if (Test-Path $appLauncherSource) {
-            Write-Output "Copying AppLauncher to $appLauncherTarget..."
-            if (!(Test-Path "$appsDirectory\$project")) {
-                New-Item -ItemType Directory -Path "$appsDirectory\$project" -Force
-            }
-            Copy-Item -Path $appLauncherSource -Destination $appLauncherTarget -Force
+        if (!(Test-Path -LiteralPath $appLauncherSource -PathType Leaf)) {
+            throw "AppLauncher not found at $appLauncherSource."
+        }
 
-            if ($cert) {
-                Write-Output "Signing AppLauncher at $appLauncherTarget..."
-                $signature = Set-AuthenticodeSignature -FilePath $appLauncherTarget -Certificate $cert -HashAlgorithm SHA256 -ErrorAction Stop
-                if ($signature.Status -ne "Valid") {
-                    throw "Failed to sign $appLauncherTarget`: $($signature.StatusMessage)"
-                }
+        Write-Output "Verifying and copying AppLauncher to $appLauncherTarget..."
+        if (!(Test-Path "$appsDirectory\$project")) {
+            New-Item -ItemType Directory -Path "$appsDirectory\$project" -Force
+        }
+
+        $appLauncherTemp = "$appLauncherTarget.$([guid]::NewGuid().ToString('N')).tmp"
+        try {
+            Copy-Item -LiteralPath $appLauncherSource -Destination $appLauncherTemp -ErrorAction Stop
+            $launcherSignature = Get-AuthenticodeSignature -LiteralPath $appLauncherTemp
+            if ($launcherSignature.Status -ne "Valid") {
+                throw "AppLauncher signature is not valid: $($launcherSignature.StatusMessage)"
             }
-            Write-Output "Launcher ready: $appLauncherTarget"
+
+            if ($launcherSignature.SignerCertificate.Thumbprint -ine $publishItem.appLauncherSignerThumbprint) {
+                throw "AppLauncher signer thumbprint mismatch. Expected $($publishItem.appLauncherSignerThumbprint), got $($launcherSignature.SignerCertificate.Thumbprint)."
+            }
+
+            Move-Item -LiteralPath $appLauncherTemp -Destination $appLauncherTarget -Force -ErrorAction Stop
         }
-        else {
-            Write-Warning "AppLauncher not found at $appLauncherSource"
+        finally {
+            if (Test-Path -LiteralPath $appLauncherTemp) {
+                Remove-Item -LiteralPath $appLauncherTemp -Force -ErrorAction Stop
+            }
         }
+
+        if ($cert) {
+            Write-Output "Signing AppLauncher at $appLauncherTarget..."
+            $signature = Set-AuthenticodeSignature -FilePath $appLauncherTarget -Certificate $cert -HashAlgorithm SHA256 -ErrorAction Stop
+            if ($signature.Status -ne "Valid") {
+                throw "Failed to sign $appLauncherTarget`: $($signature.StatusMessage)"
+            }
+        }
+        Write-Output "Launcher ready: $appLauncherTarget"
     }
 }
 
